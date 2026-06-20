@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2>MyStore</h2>
+  <a href="cart.html">🛒 Cart</a>
+</div>
+
+<div id="details" class="details"></div>
+
+<script src="script.js"></script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+const product = products.find(p => p.id == id);
+
+if (product) {
+  document.getElementById("details").innerHTML = `
+    <img src="${product.image}">
+    <h2>${product.name}</h2>
+    <p>₹${product.price}</p>
+
+    <div class="descBox">
+      <h3>Description</h3>
+      <p class="desc">${product.desc}</p>
+    </div>
+
+    <div class="featureBox">
+      <h3>Features</h3>
+      <ul>
+        ${product.features.map(f => `<li>${f}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div class="qtyBox">
+      <button onclick="changeQty(-1)">-</button>
+      <span id="qty">1</span>
+      <button onclick="changeQty(1)">+</button>
+    </div>
+
+    <button onclick="addToCartWithQty(${product.id})">Add to Cart</button>
+    <button onclick="goBack()">Back</button>
+  `;
+}
+</script>
+
+</body>
+</html>
